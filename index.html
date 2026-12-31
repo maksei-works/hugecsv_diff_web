@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <!-- Google tag (gtag.js) - 運用時に測定IDを設定してください
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Excelで開けない数GB・数百万行の巨大CSVもフリーズせず高速比較。HugeCsvDiffはDuckDB搭載・主キー突合対応のWindows向けローカル完結型CSV差分比較ツール（フリーソフト）です。">
+    <link rel="alternate" hreflang="ja" href="./" />
+    <link rel="alternate" hreflang="en" href="en/" />
+    <link rel="alternate" hreflang="x-default" href="./" />
+    <link rel="canonical" href="https://maksei-works.github.io/hugecsv_diff_web/" />
+    <link rel="icon" href="favicon.ico" />
+    <title>HugeCsvDiff - 数百万行の大容量CSVもフリーズせず高速比較！無料のCSV差分比較ツール</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maksei-works.github.io/hugecsv_diff_web/" />
+    <meta property="og:title" content="HugeCsvDiff - 主キー突合対応・大容量CSV差分比較ツール" />
+    <meta property="og:description" content="Excelで開けない数GB・数百万行の巨大CSVもフリーズせず高速比較。HugeCsvDiffはDuckDB搭載・主キー突合対応のWindows向けローカル完結型CSV差分比較ツール（フリーソフト）です。" />
+    <meta property="og:image" content="https://maksei-works.github.io/hugecsv_diff_web/ja/img/result-diff.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HugeCsvDiff - 主キー突合対応・大容量CSV差分比較ツール" />
+    <meta name="twitter:description" content="DuckDBエンジンと仮想ページング読み込みにより、数百万行の大容量CSVを主キー単位で高速比較・検索できるWindows用フリーソフトです。" />
+    <meta name="twitter:image" content="https://maksei-works.github.io/hugecsv_diff_web/ja/img/result-diff.png" />
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-bg: #eff6ff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "メイリオ", Meiryo, sans-serif;
+            background-color: #f8fafc;
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 20px auto;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 36px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* トップナビ */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        .top-nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .top-nav a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* ヒーローセクション */
+        .hero {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 32px;
+        }
+        .version {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            margin: 0 0 12px 0;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        /* Benefit (B) & Evidence (E) */
+        .core-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .core-box {
+            border: 1px solid var(--primary);
+            background-color: #f0f9ff;
+            border-radius: 6px;
+            padding: 24px;
+        }
+        .core-box.security {
+            border-color: #059669;
+            background-color: #ecfdf5;
+        }
+        .core-box h2 {
+            font-size: 18px;
+            margin: 0 0 12px 0;
+            color: var(--primary);
+            border: none;
+            padding: 0;
+        }
+        .core-box.security h2 {
+            color: #047857;
+        }
+        .core-box p {
+            margin: 0;
+            font-size: 15px;
+            color: #334155;
+        }
+        .note {
+            font-size: 12.5px;
+            opacity: 0.85;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* スクリーンショット ギャラリー */
+        .screenshot-gallery {
+            margin-bottom: 40px;
+        }
+        .screenshot-box {
+            text-align: center;
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .screenshot-box.light {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+        }
+        .screenshot-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        .screenshot-box.light img {
+            border-color: #cbd5e1;
+        }
+        .caption {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+        .screenshot-box.light .caption {
+            color: #475569;
+        }
+
+        /* 1枚目（メイン）と 2・3枚目（サブ）のレイアウト用 */
+        .screenshot-main {
+            margin-bottom: 24px;
+        }
+        .screenshot-sub-flex {
+            display: flex;
+            gap: 16px;
+        }
+        .screenshot-sub-flex > div {
+            flex: 1;
+            min-width: 0;
+        }
+        .screenshot-sub-flex .caption {
+            font-size: 11.5px;
+            margin-top: 8px;
+        }
+
+        /* Advantage (A) & Feature (F) */
+        .sub-features {
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .sub-features h3 {
+            font-size: 17px;
+            margin: 0 0 16px 0;
+            color: #0f172a;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .sub-features ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 15px;
+            color: #334155;
+        }
+        .sub-features li {
+            margin-bottom: 10px;
+        }
+
+        /* Action */
+        .action-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .action-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px 48px;
+            text-decoration: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+            transition: background-color 0.2s;
+        }
+        .download-btn:hover {
+            background-color: #059669;
+        }
+        .download-info {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* テーブル */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+        }
+        th {
+            background-color: #f1f5f9;
+            text-align: left;
+            width: 25%;
+            color: #334155;
+        }
+
+        h2.section-title {
+            font-size: 17px;
+            color: #0f172a;
+            margin: 0 0 16px 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-links {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: var(--muted);
+            margin: 0 8px;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- トップナビ -->
+    <div class="top-nav">
+        <a href="ja/manual.html">使い方ガイド</a>
+        <a href="ja/notifications.html">お知らせ</a>
+        <a href="ja/terms-of-service.html">利用規約</a>
+        <a href="en/">English</a>
+    </div>
+
+    <!-- ヒーローセクション -->
+    <div class="hero">
+        <span class="version">最新版 v1.0.0</span>
+        <h1>HugeCsvDiff</h1>
+        <p>Excelで開けない数百万行の巨大CSVも高速比較。主キー突合に対応したWindows向けCSV差分比較ツール。</p>
+    </div>
+
+    <div style="margin-bottom: 24px; padding: 16px; background: #f8fafc; border-left: 4px solid var(--primary); font-size: 14px; color: var(--muted); border-radius: 4px;">
+        <strong>こんな課題を解決します：</strong><br>
+        「数GB・100万行超のCSVを開くとExcelや既存ツールが重くて固まる」「行の並び順がズレているため、行単位のテキスト比較ツールでは差分が追えない」——そんな現場のストレスを解消し、マウス中心の直感的な操作だけで巨大CSVの差分を正確に比較するために開発しました。
+    </div>
+
+    <!-- Benefit (B) & Evidence (E) -->
+    <div class="core-features">
+        <div class="core-box">
+            <h2>⚡ DuckDB搭載エンジンによる大容量CSVの高速比較</h2>
+            <p>
+                巨大なCSVを読み込んでも画面はフリーズしません。HugeCsvDiffは組込みのDuckDBによるFULL OUTER JOINベースの高速差分抽出と、1,000行単位の仮想ページング読み込みを採用しているため、数百万行規模のCSVでも軽快な閲覧・検索・ジャンプを維持します。
+            </p>
+        </div>
+
+        <div class="core-box security">
+            <h2>🔒 比較データの外部送信なし（ローカル環境で処理）</h2>
+            <p>
+                CSVの読み込み・比較・エクスポート処理はすべてローカルのPC内で実行されます。比較対象のデータが外部サーバーへ送信される仕様はないため、機密情報を含むCSVもローカル環境内に留めたまま安心して比較できます。<br>
+                <span class="note">
+                    ※起動時にお知らせ・最新バージョン確認のための通信を行いますが、ユーザーのファイル内容を送信する機能は含んでおりません。
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- スクリーンショットギャラリー -->
+    <div class="screenshot-gallery">
+        <!-- メイン画面（大きく1枚） -->
+        <div class="screenshot-box light screenshot-main">
+            <img src="ja/img/result-diff.png" alt="HugeCsvDiff 差分比較結果画面">
+            <div class="caption">▲ 差分比較結果画面。ステータス別の絞り込みや検索、変更セルのハイライトで差分を直感的に把握できます。</div>
+        </div>
+
+        <!-- サブ画面（横並び2枚） -->
+        <div class="screenshot-sub-flex">
+            <div class="screenshot-box light">
+                <img src="ja/img/input-keys.png" alt="ファイル選択と主キー設定画面">
+                <div class="caption">▲ ファイル選択＆主キー設定。先頭30行をプレビューしながらキー列を選択。</div>
+            </div>
+            <div class="screenshot-box light">
+                <img src="ja/img/row-inspector.png" alt="行の詳細比較（インスペクター）画面">
+                <div class="caption">▲ 行の詳細比較。列が多いCSVも縦並びで新旧値を対比できます。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advantage (A) & Feature (F) -->
+    <div class="sub-features">
+        <h3>■ 主な機能と技術仕様</h3>
+        <ul>
+            <li><strong>DuckDB高速処理＆仮想ページング：</strong> 組込みのDuckDBエンジンと仮想ページング読み込みにより、数百万行を超える大容量CSVでもフリーズせずに高速な抽出と軽快なスクロールが可能です。</li>
+            <li><strong>主キー・複合キー突合＆プレビュー：</strong> 行の並び順に左右されず、1つ以上の主キー列でレコード単位に正確に突合します。ドラッグ＆ドロップ後の先頭30行プレビューから「🔑 キー」チェックボックスで直感的に選択でき（新旧同名列は自動連動）、先頭行ヘッダーの有無も切り替えられます。</li>
+            <li><strong>柔軟な絞り込み・列制御・差分ジャンプ：</strong> ステータス別フィルタ（すべて／差分のみ／変更／追加／削除／一致）とリアルタイム検索を搭載。表示列の個別ON/OFFや「変更があった列のみ表示」、最初・前・次・最後の差分ジャンプ（<code>F3</code> / <code>Shift + F3</code>）にも対応しています。</li>
+            <li><strong>行の詳細比較（インスペクター）：</strong> 結果行をダブルクリックまたは <code>Enter</code> で詳細カードをモーダル表示。横長で列数が多いCSVでも1行分の新旧データを縦並びで比較でき、「差分項目のみ表示」や前後行への移動（<code>Esc</code> で閉じる）が可能です。</li>
+            <li><strong>多彩なエクスポート機能：</strong> 現在のフィルタ・検索条件を反映した3種類のCSV出力（新ファイル形式／旧ファイル形式／Old・New結合形式）に加え、全体件数や列別の変更件数をまとめたMarkdown差分サマリーレポート（<code>.md</code> / <code>.txt</code>）を出力できます。</li>
+            <li><strong>文字コード自動判定＆全列文字列比較：</strong> UTF-8（BOMあり/なし）、UTF-16（LE/BE）、Shift_JIS を自動判定して文字化けを防止。数値や日付の型推論ズレによる誤判定を防ぐため全列を文字列として厳密に比較します。</li>
+            <li><strong>日本語 / 英語UI＆ポータブル動作：</strong> 日本語と英語の表示切り替えに対応。自己完結型パッケージのため事前のランタイム導入やインストールは不要で、Zipを解凍するだけですぐに使えます（レジストリ非変更）。</li>
+        </ul>
+    </div>
+
+    <!-- Action -->
+    <div class="action-area">
+        <div class="action-text">Zipを解凍するだけで、すぐに比較を開始できます。</div>
+        <!-- ※GitHub Releases公開後、実ファイルに合わせてダウンロードURLやサイズ表記を更新してください -->
+        <a href="https://github.com/maksei-works/hugecsv_diff_web/releases/download/1.0.0/HugeCsvDiff-1.0.0.zip" class="download-btn">HugeCsvDiff v1.0.0 を無料ダウンロード</a>
+        <div class="download-info">
+            HugeCsvDiff-1.0.0.zip / フリーソフト（商用利用可）
+        </div>
+    </div>
+
+    <!-- ダウンロード注意書きセクション -->
+    <div class="smartscreen-notice" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin-top: 16px; font-size: 13px; color: #475569; line-height: 1.6;">
+        <div style="font-weight: bold; margin-bottom: 6px; color: #0f172a;">
+            ⚠️ 初回起動時に青い画面が表示された場合
+        </div>
+        <p style="margin: 0 0 6px 0;">
+            コード署名証明書を持たない個人開発アプリのため、Windows Defender SmartScreenによる警告（「WindowsによってPCが保護されました」）が表示される場合があります。
+        </p>
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 12px;">
+            <strong>【起動手順】</strong> 画面内の <strong>「詳細情報」</strong> をクリックし、現れた <strong>「実行」</strong> ボタンを押してください。
+        </div>
+    </div>
+
+    <!-- 動作環境 -->
+    <h2 class="section-title" style="margin-top: 32px;">■ 動作環境</h2>
+    <table>
+        <tr>
+            <th>対応OS</th>
+            <td>Windows 10 / 11 (64bit)</td>
+        </tr>
+        <tr>
+            <th>比較対象</th>
+            <td>CSV / TSV / テキストファイル（*.csv; *.txt; *.tsv / UTF-8・UTF-16・Shift_JIS 自動判定）</td>
+        </tr>
+        <tr>
+            <th>動作条件</th>
+            <td>完全オフライン環境での動作に対応</td>
+        </tr>
+    </table>
+
+    <!-- 更新履歴 -->
+    <h2 class="section-title">■ 更新履歴</h2>
+    <div style="font-size:13px; color:var(--muted); background:#f8fafc; padding:12px; border:1px solid var(--border); border-radius:4px;">
+        <strong>2026/11/23 - v1.0.0</strong>：初版リリース<br>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="ja/manual.html">使い方ガイド</a>
+            <span>|</span>
+            <a href="ja/notifications.html">お知らせ</a>
+            <span>|</span>
+            <a href="ja/terms-of-service.html">利用規約・プライバシーポリシー</a>
+            <span>|</span>
+            <a href="https://github.com/maksei-works">開発者について</a>
+        </div>
+        &copy; 2026 Maksei-Works All Rights Reserved.
+    </footer>
+</div>
+
+</body>
+</html>

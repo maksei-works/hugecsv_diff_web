@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) - Replace with your Measurement ID when deploying
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HugeCsvDiff User Guide</title>
+    <link rel="icon" href="../favicon.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-light: #EEF2FF;
+            --bg: #F9FAFB;
+            --text-main: #1F2937;
+            --text-muted: #6B7280;
+            --card-bg: #FFFFFF;
+            --add-color: #10B981;
+            --remove-color: #EF4444;
+            --change-color: #F59E0B;
+            --same-color: #6B7280;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #4F46E5 0%, #3B82F6 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .badge-highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .step-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            transition: transform 0.2s;
+        }
+        .step-card:hover {
+            transform: translateY(-2px);
+        }
+        .step-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .step-card p {
+            color: var(--text-muted);
+            margin-bottom: 15px;
+        }
+
+        .diff-legend {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            background: var(--bg);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .icon-add { color: var(--add-color); }
+        .icon-remove { color: var(--remove-color); }
+        .icon-change { color: var(--change-color); }
+        .icon-same { color: var(--same-color); }
+
+        .shortcut-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .shortcut-item {
+            background: var(--bg);
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        kbd {
+            background: #E5E7EB;
+            color: var(--text-main);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: bold;
+            border-bottom: 2px solid #D1D5DB;
+        }
+        .pro-tip {
+            background: var(--primary-light);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .pro-tip i {
+            color: var(--primary);
+            font-size: 1.2rem;
+            margin-top: 3px;
+        }
+        .pro-tip p {
+            margin: 0;
+            color: var(--text-main);
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid #E5E7EB;
+            margin-top: 40px;
+        }
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>HugeCsvDiff User Guide</h1>
+    <p>A blazing-fast CSV diff tool with DuckDB &amp; primary-key matching for massive datasets.</p>
+    <div class="badge-highlight">
+        <i class="fa-solid fa-bolt"></i> Handles multi-million-row CSVs powered by DuckDB!
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- Step 1 -->
+    <div class="step-card">
+        <h2 class="step-title"><i class="fa-solid fa-key"></i> 1. Selecting CSV Files &amp; Primary Keys</h2>
+        <p>Launch HugeCsvDiff, then drag &amp; drop or click to select your <strong>Old file (before)</strong> and <strong>New file (after)</strong> (supports <code>.csv</code>, <code>.txt</code>, and <code>.tsv</code>).</p>
+
+        <img src="img/input-keys.png" alt="File selection and primary key screen" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
+
+        <ul>
+            <li><strong>30-Row Preview &amp; Auto Encoding Detection:</strong> Once selected, the first 30 rows are previewed along with file path, size, and automatically detected encoding (UTF-8, UTF-8 BOM, UTF-16 LE/BE, or Shift_JIS).</li>
+            <li><strong>Choosing Primary Keys:</strong> Check the <strong>"🔑 Key"</strong> checkbox in the column headers to specify one or more primary keys (composite keys supported) for matching records.</li>
+            <li><strong>Header Row Option:</strong> If your CSV does not have a header row, uncheck "Treat the first row as header (column names)" at the bottom left (columns will be named <code>column0</code>, <code>column1</code>, etc.).</li>
+        </ul>
+
+        <div class="pro-tip">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p><strong>Pro Tip:</strong> When both CSV files share the same column names, checking "🔑 Key" on one side automatically checks the matching column on the other side. Once both files are loaded and at least one matching primary key is selected, the "Run comparison" button activates.</p>
+        </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card">
+        <h2 class="step-title"><i class="fa-solid fa-table-list"></i> 2. Inspecting, Filtering &amp; Jumping Through Diffs</h2>
+        <p>After comparison completes, Old and New columns are displayed side-by-side in a virtualized grid. Changed cells are highlighted inline, and each row's overall state is shown by a status badge in the leftmost column.</p>
+
+        <img src="img/result-diff.png" alt="Comparison results screen" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
+
+        <div class="diff-legend">
+            <div class="legend-item"><i class="fa-solid fa-pen icon-change"></i> Modified (Yellow/Amber)</div>
+            <div class="legend-item"><i class="fa-solid fa-circle-plus icon-add"></i> Added (Green)</div>
+            <div class="legend-item"><i class="fa-solid fa-circle-minus icon-remove"></i> Deleted (Red)</div>
+            <div class="legend-item"><i class="fa-solid fa-equals icon-same"></i> Unchanged (Gray)</div>
+        </div>
+
+        <ul>
+            <li><strong>Status Filters:</strong> Switch between "All", "Differences", "Modified", "Added", "Deleted", and "Unchanged" using the pill buttons with live row counts.</li>
+            <li><strong>Real-Time Search:</strong> Type into the "Filter..." search box to narrow down matching records immediately.</li>
+            <li><strong>Column Visibility Control:</strong> Click "Columns ▼" in the top right to toggle individual columns on/off or use "Show changed columns only" (primary key columns remain pinned and cannot be hidden).</li>
+        </ul>
+
+        <p>Keyboard shortcuts for diff navigation (also accessible via the ⏮ / ▲ / ▼ / ⏭ toolbar buttons):</p>
+        <div class="shortcut-grid">
+            <div class="shortcut-item">
+                <span>Jump to next difference</span>
+                <kbd>F3</kbd>
+            </div>
+            <div class="shortcut-item">
+                <span>Jump to previous difference</span>
+                <kbd>Shift + F3</kbd>
+            </div>
+        </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card">
+        <h2 class="step-title"><i class="fa-solid fa-magnifying-glass"></i> 3. Row Detail Comparison (Inspector)</h2>
+        <p><strong>Double-click</strong> any row in the result grid or press <kbd>Enter</kbd> while a row is selected to open the Row Detail Comparison modal.</p>
+
+        <img src="img/row-inspector.png" alt="Row detail comparison modal" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
+
+        <ul>
+            <li><strong>Vertical Field-by-Field View:</strong> Displays every field name alongside Old and New values in a clean vertical table—ideal for wide CSVs with dozens or hundreds of columns.</li>
+            <li><strong>Show Changed Items Only:</strong> Check this option to hide unchanged fields and focus strictly on modified values (and key fields).</li>
+            <li><strong>Row-to-Row Navigation:</strong> Use "▲ Previous row" and "▼ Next row" to browse consecutive rows without closing the card, or press <kbd>Esc</kbd> (or click outside the card) to close.</li>
+        </ul>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card">
+        <h2 class="step-title"><i class="fa-solid fa-file-export"></i> 4. Exporting Comparison Results</h2>
+        <p>Click the "📤 Export ▼" button in the top right toolbar to export your current filtered and searched view.</p>
+
+        <img src="img/export-menu.png" alt="Export menu and diff summary report" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
+
+        <ul>
+            <li><strong>Extract in new file format (.csv):</strong> Exports the filtered records using the column structure of the New file.</li>
+            <li><strong>Extract in old file format (.csv):</strong> Exports the filtered records using the column structure of the Old file.</li>
+            <li><strong>Export as comparison result (Old/New combined .csv):</strong> Exports the full side-by-side comparison grid including the Status column.</li>
+            <li><strong>Export diff summary report (.md / .txt):</strong> Generates a structured Markdown summary containing run timestamp, file paths, overall row counts (Unchanged / Modified / Added / Deleted), and a per-column change count table—ready for audit trails or review reports.</li>
+        </ul>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card">
+        <h2 class="step-title"><i class="fa-solid fa-gear"></i> 5. Language Settings, Notifications &amp; About</h2>
+        <p>Use the top header bar to switch languages or open helpful resources.</p>
+        <ul>
+            <li><strong>Bilingual UI:</strong> Switch instantaneously between "English" and "日本語" from the Language dropdown in the header.</li>
+            <li><strong>Update Notifications:</strong> On startup, HugeCsvDiff checks for announcements and displays a red badge on the bell icon when unread notifications are available.</li>
+            <li><strong>About &amp; Feedback:</strong> Open "ⓘ About" to view version information and access the Terms of Service, User Guide, or Bug Report / Feedback form.</li>
+        </ul>
+    </div>
+
+</div>
+
+<footer>
+    <a href="index.html">Back to Home</a> | <a href="notifications.html">Notifications</a> | <a href="terms-of-service.html">Terms of Service</a>
+    <p>&copy; 2026 Maksei-Works All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

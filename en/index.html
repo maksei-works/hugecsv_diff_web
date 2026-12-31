@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) - Replace with your Measurement ID when deploying
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-XXXXXXXXXX');
+    </script>
+    -->
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare multi-gigabyte, million-row CSV files too large for Excel without freezing. HugeCsvDiff is a free, local-only Windows CSV diff tool powered by DuckDB with primary-key matching.">
+    <link rel="alternate" hreflang="ja" href="../" />
+    <link rel="alternate" hreflang="en" href="./" />
+    <link rel="alternate" hreflang="x-default" href="../" />
+    <link rel="canonical" href="https://maksei-works.github.io/hugecsv_diff_web/en/" />
+    <link rel="icon" href="../favicon.ico" />
+    <title>HugeCsvDiff - Fast CSV Diff Tool for Million-Row Files Too Big for Excel</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://maksei-works.github.io/hugecsv_diff_web/en/" />
+    <meta property="og:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV Files" />
+    <meta property="og:description" content="Compare multi-gigabyte, million-row CSV files instantly with DuckDB and primary-key matching. 100% local processing on Windows." />
+    <meta property="og:image" content="https://maksei-works.github.io/hugecsv_diff_web/en/img/result-diff.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV Files" />
+    <meta name="twitter:description" content="Powered by an embedded DuckDB engine and virtualized paging to compare massive CSV files by primary keys without freezing." />
+    <meta name="twitter:image" content="https://maksei-works.github.io/hugecsv_diff_web/en/img/result-diff.png" />
+    <style>
+        :root {
+            --primary: #1e40af;
+            --primary-bg: #eff6ff;
+            --border: #cbd5e1;
+            --text: #0f172a;
+            --muted: #475569;
+            --accent: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8fafc;
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 20px auto;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            padding: 36px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Nav */
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 13px;
+        }
+        .top-nav a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+        .top-nav a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--primary);
+            margin-bottom: 32px;
+        }
+        .version {
+            font-size: 13px;
+            font-weight: bold;
+            color: var(--primary);
+            background: var(--primary-bg);
+            padding: 4px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+        .hero h1 {
+            font-size: 32px;
+            margin: 0 0 12px 0;
+            color: #0f172a;
+            letter-spacing: -0.5px;
+        }
+        .hero p {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0;
+        }
+
+        /* Benefit (B) & Evidence (E) */
+        .core-features {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+        .core-box {
+            border: 1px solid var(--primary);
+            background-color: #f0f9ff;
+            border-radius: 6px;
+            padding: 24px;
+        }
+        .core-box.security {
+            border-color: #059669;
+            background-color: #ecfdf5;
+        }
+        .core-box h2 {
+            font-size: 18px;
+            margin: 0 0 12px 0;
+            color: var(--primary);
+            border: none;
+            padding: 0;
+        }
+        .core-box.security h2 {
+            color: #047857;
+        }
+        .core-box p {
+            margin: 0;
+            font-size: 15px;
+            color: #334155;
+        }
+        .note {
+            font-size: 12.5px;
+            opacity: 0.85;
+            display: block;
+            margin-top: 8px;
+        }
+
+        /* Screenshot Gallery */
+        .screenshot-gallery {
+            margin-bottom: 40px;
+        }
+        .screenshot-box {
+            text-align: center;
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .screenshot-box.light {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+        }
+        .screenshot-box img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #475569;
+            border-radius: 4px;
+            display: block;
+            margin: 0 auto;
+        }
+        .screenshot-box.light img {
+            border-color: #cbd5e1;
+        }
+        .caption {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 10px;
+        }
+        .screenshot-box.light .caption {
+            color: #475569;
+        }
+
+        /* Layout for Main and Sub Screenshots */
+        .screenshot-main {
+            margin-bottom: 24px;
+        }
+        .screenshot-sub-flex {
+            display: flex;
+            gap: 16px;
+        }
+        .screenshot-sub-flex > div {
+            flex: 1;
+            min-width: 0;
+        }
+        .screenshot-sub-flex .caption {
+            font-size: 11.5px;
+            margin-top: 8px;
+        }
+
+        /* Advantage (A) & Feature (F) */
+        .sub-features {
+            background-color: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+        .sub-features h3 {
+            font-size: 17px;
+            margin: 0 0 16px 0;
+            color: #0f172a;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+        .sub-features ul {
+            margin: 0;
+            padding-left: 20px;
+            font-size: 15px;
+            color: #334155;
+        }
+        .sub-features li {
+            margin-bottom: 10px;
+        }
+
+        /* Action */
+        .action-area {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .action-text {
+            font-size: 15px;
+            font-weight: bold;
+            color: #0f172a;
+            margin-bottom: 16px;
+        }
+        .download-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 16px 48px;
+            text-decoration: none;
+            border-radius: 6px;
+            box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2);
+            transition: background-color 0.2s;
+        }
+        .download-btn:hover {
+            background-color: #059669;
+        }
+        .download-info {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 12px;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 10px 14px;
+        }
+        th {
+            background-color: #f1f5f9;
+            text-align: left;
+            width: 25%;
+            color: #334155;
+        }
+
+        h2.section-title {
+            font-size: 17px;
+            color: #0f172a;
+            margin: 0 0 16px 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--muted);
+        }
+        .footer-links {
+            margin-bottom: 12px;
+        }
+        .footer-links a {
+            color: var(--muted);
+            margin: 0 8px;
+            text-decoration: none;
+        }
+        .footer-links a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Top Nav -->
+    <div class="top-nav">
+        <a href="manual.html">User Guide</a>
+        <a href="notifications.html">Notifications</a>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <a href="../">日本語</a>
+    </div>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <span class="version">Latest Release: v1.0.0</span>
+        <h1>HugeCsvDiff</h1>
+        <p>Compare million-row CSVs too big for Excel.<br>A fast, key-based CSV diff tool for Windows.</p>
+    </div>
+
+    <div style="margin-bottom: 24px; padding: 16px; background: #f8fafc; border-left: 4px solid var(--primary); font-size: 14px; color: var(--muted); border-radius: 4px;">
+        <strong>Built to solve real-world bottlenecks:</strong><br>
+        Excel and conventional tools lag, freeze, or refuse to open multi-gigabyte or 1M+ row CSV files, while line-by-line text diff tools lose alignment whenever row order changes. HugeCsvDiff eliminates this friction, letting you inspect massive CSV differences accurately by primary keys with intuitive mouse-driven controls.
+    </div>
+
+    <!-- Benefit (B) & Evidence (E) -->
+    <div class="core-features">
+        <div class="core-box">
+            <h2>⚡ Fast Large-CSV Diff Powered by DuckDB</h2>
+            <p>
+                Say goodbye to frozen screens when comparing huge CSVs. HugeCsvDiff combines an embedded DuckDB engine for FULL OUTER JOIN diff extraction with virtualized 1,000-row paging, keeping browsing, filtering, searching, and jumping smooth even across multi-million-row datasets.
+            </p>
+        </div>
+
+        <div class="core-box security">
+            <h2>🔒 100% Local Processing (No Data Transmission)</h2>
+            <p>
+                All CSV loading, comparison, and export tasks run completely locally on your PC. HugeCsvDiff never transmits your file contents to external servers, making it safe for confidential and production data.<br>
+                <span class="note">
+                    * The application only performs a lightweight startup request to check for announcements and latest version info. Your CSV data is never uploaded.
+                </span>
+            </p>
+        </div>
+    </div>
+
+    <!-- Screenshot Gallery -->
+    <div class="screenshot-gallery">
+        <!-- Main Screenshot -->
+        <div class="screenshot-box light screenshot-main">
+            <img src="img/result-diff.png" alt="HugeCsvDiff comparison results screen">
+            <div class="caption">▲ Comparison Results View. Filter by status, search in real time, and spot modified cells with inline highlights.</div>
+        </div>
+
+        <!-- Sub Screenshots -->
+        <div class="screenshot-sub-flex">
+            <div class="screenshot-box light">
+                <img src="img/input-keys.png" alt="File selection and primary key preview screen">
+                <div class="caption">▲ File Selection &amp; Primary Keys. Preview the first 30 rows and pick key columns.</div>
+            </div>
+            <div class="screenshot-box light">
+                <img src="img/row-inspector.png" alt="Row detail comparison inspector modal">
+                <div class="caption">▲ Row Detail Comparison. Inspect wide CSVs vertically, field by field.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advantage (A) & Feature (F) -->
+    <div class="sub-features">
+        <h3>■ Key Features &amp; Specs</h3>
+        <ul>
+            <li><strong>DuckDB Engine &amp; Virtualized Paging:</strong> Embedded DuckDB processing paired with virtualized 1,000-row paging lets you extract diffs and scroll smoothly across multi-million-row CSVs without freezing.</li>
+            <li><strong>Primary &amp; Composite Key Matching with Preview:</strong> Match records accurately by one or more primary key columns regardless of row order. Drag &amp; drop files to preview the first 30 rows, check "🔑 Key" on column headers (matching columns auto-sync across old/new files), and toggle header-row handling.</li>
+            <li><strong>Flexible Filtering, Column Control &amp; Diff Jump:</strong> Filter by status (All / Differences / Modified / Added / Deleted / Unchanged) and search in real time. Toggle individual columns or show changed columns only, and jump to first, previous, next, or last diffs (<code>F3</code> / <code>Shift + F3</code>).</li>
+            <li><strong>Row Detail Comparison (Inspector):</strong> Double-click any row or press <code>Enter</code> to open a modal comparing Old vs. New values vertically—ideal for wide CSVs with many columns. Supports showing changed items only and navigating between rows (<code>Esc</code> to close).</li>
+            <li><strong>Versatile Export Options:</strong> Export the currently filtered and searched view as CSV in three layouts (New format / Old format / Old &amp; New combined), or generate a Markdown Diff Summary Report (<code>.md</code> / <code>.txt</code>) with overall and per-column change counts.</li>
+            <li><strong>Auto Encoding Detection &amp; String-Safe Comparison:</strong> Automatically detects UTF-8 (with or without BOM), UTF-16 (LE/BE), and Shift_JIS. Reads all columns as strings to prevent false diffs from type inference mismatches.</li>
+            <li><strong>Bilingual UI &amp; Portable Deployment:</strong> Switch seamlessly between English and Japanese UI. Self-contained Windows package requires no runtime setup or installation—just extract the Zip and run without modifying the registry.</li>
+        </ul>
+    </div>
+
+    <!-- Action -->
+    <div class="action-area">
+        <div class="action-text">No installation required. Unzip and start comparing.</div>
+        <!-- Replace with the final GitHub Releases URL and package details once published -->
+        <a href="https://github.com/maksei-works/hugecsv_diff_web/releases/download/1.0.0/HugeCsvDiff-1.0.0.zip" class="download-btn">Download HugeCsvDiff v1.0.0 Free</a>
+        <div class="download-info">
+            HugeCsvDiff-1.0.0.zip / Freeware (Commercial use allowed)
+        </div>
+    </div>
+
+    <div class="smartscreen-notice-en" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 14px 16px; margin-top: 16px; font-size: 13px; color: #475569; line-height: 1.6;">
+        <div style="font-weight: bold; margin-bottom: 6px; color: #0f172a;">
+            ⚠️ If you see a blue warning on first launch
+        </div>
+        <p style="margin: 0 0 6px 0;">
+            Because HugeCsvDiff is an independently developed application without a commercial code-signing certificate, Windows Defender SmartScreen may display a warning (<em>"Windows protected your PC"</em>).
+        </p>
+        <div style="background: #ffffff; border: 1px solid #cbd5e1; border-radius: 4px; padding: 8px 12px;">
+            <strong>To launch:</strong> Click <strong>"More info"</strong>, then click the <strong>"Run anyway"</strong> button that appears.
+        </div>
+    </div>
+
+    <!-- System Requirements -->
+    <h2 class="section-title" style="margin-top: 32px;">■ System Requirements</h2>
+    <table>
+        <tr>
+            <th>Supported OS</th>
+            <td>Windows 10 / 11 (64-bit)</td>
+        </tr>
+        <tr>
+            <th>Target Formats</th>
+            <td>CSV / TSV / Text files (*.csv; *.txt; *.tsv with UTF-8, UTF-16 &amp; Shift_JIS auto-detection)</td>
+        </tr>
+        <tr>
+            <th>Conditions</th>
+            <td>Fully functional in offline environments</td>
+        </tr>
+    </table>
+
+    <!-- Release Notes -->
+    <h2 class="section-title">■ Release Notes</h2>
+    <div style="font-size:13px; color:var(--muted); background:#f8fafc; padding:12px; border:1px solid var(--border); border-radius:4px;">
+        <strong>2026-11-23 - v1.0.0</strong>: Initial release.<br>
+    </div>
+
+    <footer>
+        <div class="footer-links">
+            <a href="manual.html">User Guide</a>
+            <span>|</span>
+            <a href="notifications.html">Notifications</a>
+            <span>|</span>
+            <a href="terms-of-service.html">Terms of Service &amp; Privacy Policy</a>
+            <span>|</span>
+            <a href="https://github.com/maksei-works">About the Developer</a>
+        </div>
+        &copy; 2026 Maksei-Works All Rights Reserved.
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) - Replace with your Measurement ID when deploying
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications - HugeCsvDiff</title>
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+  <style>
+    body { padding-top: 2rem; }
+    .date-label { color: var(--pico-muted-color); font-size: 0.85em; display: block; margin-bottom: 0.5rem; }
+    .update-badge { background-color: var(--pico-primary-background); color: var(--pico-primary-inverse); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.8em; margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- Header -->
+    <header>
+      <hgroup>
+        <h1>HugeCsvDiff Notifications</h1>
+        <p>Latest release notes, updates, and important announcements.</p>
+      </hgroup>
+    </header>
+
+    <!-- News List -->
+    <section>
+
+      <!-- Article (v1.0.0 Release) -->
+      <article>
+        <header>
+          <span class="date-label">November 23, 2026</span>
+          <strong><span class="update-badge">Release</span>HugeCsvDiff v1.0.0 Released</strong>
+        </header>
+        <p>We are pleased to announce the initial release of HugeCsvDiff v1.0.0, a Windows freeware tool built for fast, primary-key-based comparison of massive CSV files.</p>
+        <p>Using an embedded DuckDB engine and virtualized 1,000-row paging, HugeCsvDiff handles multi-gigabyte, million-row CSV datasets that crash or freeze Excel and traditional diff tools—without ever sending your files off your local PC.</p>
+
+        <h4>Key Features</h4>
+        <ul>
+          <li><strong>DuckDB Engine &amp; Virtualized Paging:</strong> Fast FULL OUTER JOIN diff extraction paired with virtualized paging for smooth scrolling and searching across millions of rows.</li>
+          <li><strong>Primary &amp; Composite Key Matching with Preview:</strong> Preview the first 30 rows and select one or more primary keys using the "🔑 Key" column header checkboxes (with automatic syncing across matching column names).</li>
+          <li><strong>Flexible Filtering, Search, Column Control &amp; Diff Jump:</strong> Filter by status, search in real time, toggle column visibility ("Show changed columns only"), and jump between diffs (<code>F3</code> / <code>Shift + F3</code>).</li>
+          <li><strong>Row Detail Comparison (Inspector):</strong> Double-click any row or press <code>Enter</code> to compare Old vs. New values vertically field by field—perfect for wide CSVs.</li>
+          <li><strong>Versatile Export Options:</strong> Export filtered views as CSV (New format, Old format, or Old/New combined) or generate a Markdown Diff Summary Report (<code>.md</code>).</li>
+          <li><strong>Auto Encoding Detection &amp; 100% Local Processing:</strong> Automatically detects UTF-8 (with/without BOM), UTF-16 (LE/BE), and Shift_JIS, comparing all columns as strings entirely on your local device.</li>
+          <li><strong>Bilingual UI &amp; Portable Deployment:</strong> Switch between English and Japanese UI. Bundled runtime requires no installation or registry modifications.</li>
+        </ul>
+        <p>For full details and downloads, please visit our <a href="index.html">homepage</a>.</p>
+      </article>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <hr>
+      <p><a href="index.html">Back to Home</a> | <a href="manual.html">User Guide</a> | <a href="terms-of-service.html">Terms of Service</a></p>
+      <small>&copy; 2026 Maksei-Works All Rights Reserved.</small>
+    </footer>
+
+  </main>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) - 運用時に測定IDを設定してください
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お知らせ - HugeCsvDiff</title>
+  <link rel="icon" href="../favicon.ico" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+
+  <style>
+    body { padding-top: 2rem; }
+    .date-label { color: var(--pico-muted-color); font-size: 0.85em; display: block; margin-bottom: 0.5rem; }
+    .update-badge { background-color: var(--pico-primary-background); color: var(--pico-primary-inverse); padding: 0.2rem 0.5rem; border-radius: 0.25rem; font-size: 0.8em; margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <main class="container">
+
+    <!-- ヘッダー部分 -->
+    <header>
+      <hgroup>
+        <h1>HugeCsvDiff お知らせ</h1>
+        <p>アップデート情報や重要なお知らせを掲載しています</p>
+      </hgroup>
+    </header>
+
+    <!-- お知らせ一覧部分 -->
+    <section>
+
+      <!-- 記事（v1.0.0 リリース） -->
+      <article>
+        <header>
+          <span class="date-label">2026年11月23日</span>
+          <strong><span class="update-badge">Release</span>HugeCsvDiff v1.0.0 を公開しました</strong>
+        </header>
+        <p>大容量CSVの主キー突合に特化した差分比較ツール「HugeCsvDiff」の初版（v1.0.0）を正式公開しました。</p>
+        <p>Excelや既存のエディタ・テキスト比較ツールでは開けない数GB・数百万行規模のCSVファイルを、組込みDuckDBエンジンと仮想ページング読み込みによってフリーズすることなく高速・正確に比較できるWindows向けフリーソフトです。</p>
+
+        <h4>主な特徴</h4>
+        <ul>
+          <li><strong>DuckDB搭載＆仮想ページング：</strong> FULL OUTER JOINによる高速差分抽出と1,000行単位の仮想ページング読み込みにより、数百万行のCSVでも軽快に操作可能</li>
+          <li><strong>主キー・複合キー突合＆プレビュー：</strong> 先頭30行をプレビューしながら列ヘッダーの「🔑 キー」チェックボックスで主キーを選択（新旧の同名列は自動連動）。行の並び順に左右されずに突合可能</li>
+          <li><strong>絞り込み・検索・列制御・差分ジャンプ：</strong> ステータス別フィルタ、リアルタイム検索、表示列の個別ON/OFF＆「変更があった列のみ表示」、差分ジャンプ（<code>F3</code> / <code>Shift + F3</code>）に対応</li>
+          <li><strong>行の詳細比較（インスペクター）：</strong> ダブルクリックまたは <code>Enter</code> で1行分の新旧データを縦並び表示し、横長CSVの差分も簡単に確認可能</li>
+          <li><strong>多彩なエクスポート機能：</strong> フィルタ条件を反映した3種類のCSV出力（新ファイル形式／旧ファイル形式／Old・New結合形式）と、Markdown形式の差分サマリーレポート（<code>.md</code>）出力に対応</li>
+          <li><strong>文字コード自動判定＆完全ローカル処理：</strong> UTF-8（BOMあり/なし）、UTF-16（LE/BE）、Shift_JISを自動判定し、全列を文字列として厳密比較。データ比較処理はPC内で完結</li>
+          <li><strong>日英UI切り替え対応・インストール不要：</strong> 日本語・英語UIの切り替えが可能。ランタイム内包のためZipを解凍するだけですぐに利用可能</li>
+        </ul>
+        <p>詳細な仕様やダウンロードは<a href="../">トップページ</a>をご確認ください。</p>
+      </article>
+
+    </section>
+
+    <!-- フッター部分 -->
+    <footer>
+      <hr>
+      <p><a href="../">トップページへ戻る</a> | <a href="manual.html">使い方ガイド</a> | <a href="terms-of-service.html">利用規約</a></p>
+      <small>&copy; 2026 Maksei-Works All Rights Reserved.</small>
+    </footer>
+
+  </main>
+</body>
+</html>
