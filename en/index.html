@@ -1,35 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) - Replace with your Measurement ID when deploying
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SH7YP9G9S1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-XXXXXXXXXX');
+      gtag('config', 'G-SH7YP9G9S1');
     </script>
-    -->
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Compare multi-gigabyte, million-row CSV files too large for Excel without freezing. HugeCsvDiff is a free, local-only Windows CSV diff tool powered by DuckDB with primary-key matching.">
-    <link rel="alternate" hreflang="ja" href="../" />
-    <link rel="alternate" hreflang="en" href="./" />
-    <link rel="alternate" hreflang="x-default" href="../" />
-    <link rel="canonical" href="https://maksei-works.github.io/hugecsv_diff_web/en/" />
+    <meta name="description" content="Compare multi-gigabyte, multi-million-row CSV/TSV files smoothly without freezing. HugeCsvDiff is a free, 100% local Windows CSV diff tool with primary-key matching and virtualized paging.">
+    <link rel="alternate" hreflang="ja" href="https://www.maksei-works.net/hugecsv_diff_web/" />
+    <link rel="alternate" hreflang="en" href="https://www.maksei-works.net/hugecsv_diff_web/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://www.maksei-works.net/hugecsv_diff_web/" />
+    <link rel="canonical" href="https://www.maksei-works.net/hugecsv_diff_web/en/" />
     <link rel="icon" href="../favicon.ico" />
-    <title>HugeCsvDiff - Fast CSV Diff Tool for Million-Row Files Too Big for Excel</title>
+    <title>HugeCsvDiff - Blazing-Fast CSV/TSV Diff Tool for Multi-Million-Row Files</title>
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://maksei-works.github.io/hugecsv_diff_web/en/" />
-    <meta property="og:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV Files" />
-    <meta property="og:description" content="Compare multi-gigabyte, million-row CSV files instantly with DuckDB and primary-key matching. 100% local processing on Windows." />
-    <meta property="og:image" content="https://maksei-works.github.io/hugecsv_diff_web/en/img/result-diff.png" />
+    <meta property="og:url" content="https://www.maksei-works.net/hugecsv_diff_web/en/" />
+    <meta property="og:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV/TSV Files" />
+    <meta property="og:description" content="Compare multi-gigabyte, multi-million-row CSV/TSV files at lightning speed with primary-key matching and virtualized paging. 100% local Windows freeware." />
+    <meta property="og:image" content="https://www.maksei-works.net/hugecsv_diff_web/en/img/result-diff.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV Files" />
-    <meta name="twitter:description" content="Powered by an embedded DuckDB engine and virtualized paging to compare massive CSV files by primary keys without freezing." />
-    <meta name="twitter:image" content="https://maksei-works.github.io/hugecsv_diff_web/en/img/result-diff.png" />
+    <meta name="twitter:title" content="HugeCsvDiff - Key-Based Diff Tool for Massive CSV/TSV Files" />
+    <meta name="twitter:description" content="High-speed diff extraction and virtualized paging let you compare massive CSV/TSV files by primary keys smoothly without freezing." />
+    <meta name="twitter:image" content="https://www.maksei-works.net/hugecsv_diff_web/en/img/result-diff.png" />
     <style>
         :root {
             --primary: #1e40af;
@@ -100,10 +99,18 @@
             color: #0f172a;
             letter-spacing: -0.5px;
         }
-        .hero p {
+        .hero h1 .hero-sub {
+            display: block;
             font-size: 18px;
             font-weight: bold;
             color: var(--primary);
+            margin-top: 6px;
+            letter-spacing: 0;
+        }
+        .hero p {
+            font-size: 15px;
+            font-weight: normal;
+            color: var(--muted);
             margin: 0;
         }
 
@@ -124,6 +131,10 @@
             border-color: #059669;
             background-color: #ecfdf5;
         }
+        .core-box.speed {
+            border-color: #4f46e5;
+            background-color: #eef2ff;
+        }
         .core-box h2 {
             font-size: 18px;
             margin: 0 0 12px 0;
@@ -133,6 +144,9 @@
         }
         .core-box.security h2 {
             color: #047857;
+        }
+        .core-box.speed h2 {
+            color: #3730a3;
         }
         .core-box p {
             margin: 0;
@@ -313,21 +327,27 @@
     <!-- Hero Section -->
     <div class="hero">
         <span class="version">Latest Release: v1.0.0</span>
-        <h1>HugeCsvDiff</h1>
-        <p>Compare million-row CSVs too big for Excel.<br>A fast, key-based CSV diff tool for Windows.</p>
+        <h1>HugeCsvDiff<span class="hero-sub">Blazing-Fast Large CSV/TSV Diff &amp; Primary-Key Matching Tool</span></h1>
+        <p>Compare multi-gigabyte, multi-million-row CSV/TSV files effortlessly by primary keys — free Windows software.</p>
     </div>
 
     <div style="margin-bottom: 24px; padding: 16px; background: #f8fafc; border-left: 4px solid var(--primary); font-size: 14px; color: var(--muted); border-radius: 4px;">
-        <strong>Built to solve real-world bottlenecks:</strong><br>
-        Excel and conventional tools lag, freeze, or refuse to open multi-gigabyte or 1M+ row CSV files, while line-by-line text diff tools lose alignment whenever row order changes. HugeCsvDiff eliminates this friction, letting you inspect massive CSV differences accurately by primary keys with intuitive mouse-driven controls.
+        Built to make comparing multi-gigabyte, 1M+ row CSV files effortless—even when row order differs. Simply pick your files, select one or more primary keys, and inspect every difference with ease.
     </div>
 
     <!-- Benefit (B) & Evidence (E) -->
     <div class="core-features">
         <div class="core-box">
-            <h2>⚡ Fast Large-CSV Diff Powered by DuckDB</h2>
+            <h2>🔑 Match Rows Simply by Picking Key Columns from the Preview</h2>
             <p>
-                Say goodbye to frozen screens when comparing huge CSVs. HugeCsvDiff combines an embedded DuckDB engine for FULL OUTER JOIN diff extraction with virtualized 1,000-row paging, keeping browsing, filtering, searching, and jumping smooth even across multi-million-row datasets.
+                Simply check the "🔑 Key" box on identifying columns like ID or order number to compare CSV/TSV files by primary key—even when row order differs. Composite keys across multiple columns are also supported.
+            </p>
+        </div>
+
+        <div class="core-box speed">
+            <h2>⚡ High-Speed Large CSV Diff &amp; Virtualized Paging</h2>
+            <p>
+                Using DuckDB under the hood, HugeCsvDiff compares massive datasets by primary keys at lightning speed. Combined with virtualized paging, you can browse, search, and navigate across millions of rows smoothly without freezing.
             </p>
         </div>
 
@@ -344,21 +364,27 @@
 
     <!-- Screenshot Gallery -->
     <div class="screenshot-gallery">
-        <!-- Main Screenshot -->
+        <!-- 1st: Primary key selection (full width) -->
+        <div class="screenshot-box light screenshot-main">
+            <img src="img/input-keys.png" alt="File selection and primary key preview screen">
+            <div class="caption">▲ 1. Select files &amp; pick keys. Preview your data and check the "🔑 Key" box on identifying columns like ID.</div>
+        </div>
+
+        <!-- 2nd: Comparison results (full width) -->
         <div class="screenshot-box light screenshot-main">
             <img src="img/result-diff.png" alt="HugeCsvDiff comparison results screen">
-            <div class="caption">▲ Comparison Results View. Filter by status, search in real time, and spot modified cells with inline highlights.</div>
+            <div class="caption">▲ 2. Comparison results view. Inspect key-matched records with status filters, keyword search, and highlighted modified cells.</div>
         </div>
 
         <!-- Sub Screenshots -->
         <div class="screenshot-sub-flex">
             <div class="screenshot-box light">
-                <img src="img/input-keys.png" alt="File selection and primary key preview screen">
-                <div class="caption">▲ File Selection &amp; Primary Keys. Preview the first 30 rows and pick key columns.</div>
+                <img src="img/row-inspector.png" alt="Row detail comparison inspector modal">
+                <div class="caption">▲ Row detail comparison. Inspect wide files vertically, field by field.</div>
             </div>
             <div class="screenshot-box light">
-                <img src="img/row-inspector.png" alt="Row detail comparison inspector modal">
-                <div class="caption">▲ Row Detail Comparison. Inspect wide CSVs vertically, field by field.</div>
+                <img src="img/export-menu.png" alt="Export menu screen">
+                <div class="caption">▲ Export menu. Export filtered results as CSV or a Markdown summary report.</div>
             </div>
         </div>
     </div>
@@ -367,23 +393,21 @@
     <div class="sub-features">
         <h3>■ Key Features &amp; Specs</h3>
         <ul>
-            <li><strong>DuckDB Engine &amp; Virtualized Paging:</strong> Embedded DuckDB processing paired with virtualized 1,000-row paging lets you extract diffs and scroll smoothly across multi-million-row CSVs without freezing.</li>
-            <li><strong>Primary &amp; Composite Key Matching with Preview:</strong> Match records accurately by one or more primary key columns regardless of row order. Drag &amp; drop files to preview the first 30 rows, check "🔑 Key" on column headers (matching columns auto-sync across old/new files), and toggle header-row handling.</li>
-            <li><strong>Flexible Filtering, Column Control &amp; Diff Jump:</strong> Filter by status (All / Differences / Modified / Added / Deleted / Unchanged) and search in real time. Toggle individual columns or show changed columns only, and jump to first, previous, next, or last diffs (<code>F3</code> / <code>Shift + F3</code>).</li>
-            <li><strong>Row Detail Comparison (Inspector):</strong> Double-click any row or press <code>Enter</code> to open a modal comparing Old vs. New values vertically—ideal for wide CSVs with many columns. Supports showing changed items only and navigating between rows (<code>Esc</code> to close).</li>
+            <li><strong>Primary &amp; Composite Key Matching &amp; Header Toggle:</strong> Supports both single-column primary keys and multi-column composite keys. Files without a header row can also be compared by toggling the header option.</li>
+            <li><strong>Fast Large CSV/TSV Processing &amp; Virtualized Paging:</strong> Fast diff extraction using DuckDB under the hood paired with virtualized paging lets you scroll and search smoothly across multi-million-row CSV/TSV files without freezing.</li>
+            <li><strong>Instant Filtering &amp; Search on Results:</strong> Switch effortlessly between status views (All / Differences / Modified / Added / Deleted / Unchanged) and search matching records directly in the results grid.</li>
             <li><strong>Versatile Export Options:</strong> Export the currently filtered and searched view as CSV in three layouts (New format / Old format / Old &amp; New combined), or generate a Markdown Diff Summary Report (<code>.md</code> / <code>.txt</code>) with overall and per-column change counts.</li>
-            <li><strong>Auto Encoding Detection &amp; String-Safe Comparison:</strong> Automatically detects UTF-8 (with or without BOM), UTF-16 (LE/BE), and Shift_JIS. Reads all columns as strings to prevent false diffs from type inference mismatches.</li>
-            <li><strong>Bilingual UI &amp; Portable Deployment:</strong> Switch seamlessly between English and Japanese UI. Self-contained Windows package requires no runtime setup or installation—just extract the Zip and run without modifying the registry.</li>
+            <li><strong>Auto Encoding Detection &amp; String-Safe Comparison:</strong> Automatically detects UTF-8 (with or without BOM), UTF-16 (LE/BE), and Shift_JIS, comparing all columns strictly as strings to eliminate false diffs from type inference mismatches.</li>
+            <li><strong>Bilingual UI &amp; Portable Deployment:</strong> Switch seamlessly between English and Japanese UI. Self-contained Windows package requires no runtime setup or installation—just unzip and run without modifying the registry.</li>
         </ul>
     </div>
 
     <!-- Action -->
     <div class="action-area">
         <div class="action-text">No installation required. Unzip and start comparing.</div>
-        <!-- Replace with the final GitHub Releases URL and package details once published -->
         <a href="https://github.com/maksei-works/hugecsv_diff_web/releases/download/1.0.0/HugeCsvDiff-1.0.0.zip" class="download-btn">Download HugeCsvDiff v1.0.0 Free</a>
         <div class="download-info">
-            HugeCsvDiff-1.0.0.zip / Freeware (Commercial use allowed)
+            HugeCsvDiff-1.0.0.zip (Approx. 73 MB) / Freeware (Commercial use allowed)
         </div>
     </div>
 
@@ -419,7 +443,7 @@
     <!-- Release Notes -->
     <h2 class="section-title">■ Release Notes</h2>
     <div style="font-size:13px; color:var(--muted); background:#f8fafc; padding:12px; border:1px solid var(--border); border-radius:4px;">
-        <strong>2026-11-23 - v1.0.0</strong>: Initial release.<br>
+        <strong>2026-12-31 - v1.0.0</strong>: Initial release.<br>
     </div>
 
     <footer>

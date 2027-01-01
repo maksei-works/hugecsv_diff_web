@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <!-- Google tag (gtag.js) - 運用時に測定IDを設定してください
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SH7YP9G9S1"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
 
-    gtag('config', 'G-XXXXXXXXXX');
+    gtag('config', 'G-SH7YP9G9S1');
   </script>
-  -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="canonical" href="https://www.maksei-works.net/hugecsv_diff_web/ja/notifications.html" />
   <title>お知らせ - HugeCsvDiff</title>
   <link rel="icon" href="../favicon.ico" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
@@ -40,21 +40,19 @@
       <!-- 記事（v1.0.0 リリース） -->
       <article>
         <header>
-          <span class="date-label">2026年11月23日</span>
+          <span class="date-label">2026年12月31日</span>
           <strong><span class="update-badge">Release</span>HugeCsvDiff v1.0.0 を公開しました</strong>
         </header>
-        <p>大容量CSVの主キー突合に特化した差分比較ツール「HugeCsvDiff」の初版（v1.0.0）を正式公開しました。</p>
-        <p>Excelや既存のエディタ・テキスト比較ツールでは開けない数GB・数百万行規模のCSVファイルを、組込みDuckDBエンジンと仮想ページング読み込みによってフリーズすることなく高速・正確に比較できるWindows向けフリーソフトです。</p>
+        <p>数GBの大容量CSV/TSVファイルをキー突合で比較できるWindows向けフリーソフト「HugeCsvDiff」の初版（v1.0.0）を公開しました。</p>
 
         <h4>主な特徴</h4>
         <ul>
-          <li><strong>DuckDB搭載＆仮想ページング：</strong> FULL OUTER JOINによる高速差分抽出と1,000行単位の仮想ページング読み込みにより、数百万行のCSVでも軽快に操作可能</li>
-          <li><strong>主キー・複合キー突合＆プレビュー：</strong> 先頭30行をプレビューしながら列ヘッダーの「🔑 キー」チェックボックスで主キーを選択（新旧の同名列は自動連動）。行の並び順に左右されずに突合可能</li>
-          <li><strong>絞り込み・検索・列制御・差分ジャンプ：</strong> ステータス別フィルタ、リアルタイム検索、表示列の個別ON/OFF＆「変更があった列のみ表示」、差分ジャンプ（<code>F3</code> / <code>Shift + F3</code>）に対応</li>
-          <li><strong>行の詳細比較（インスペクター）：</strong> ダブルクリックまたは <code>Enter</code> で1行分の新旧データを縦並び表示し、横長CSVの差分も簡単に確認可能</li>
-          <li><strong>多彩なエクスポート機能：</strong> フィルタ条件を反映した3種類のCSV出力（新ファイル形式／旧ファイル形式／Old・New結合形式）と、Markdown形式の差分サマリーレポート（<code>.md</code>）出力に対応</li>
-          <li><strong>文字コード自動判定＆完全ローカル処理：</strong> UTF-8（BOMあり/なし）、UTF-16（LE/BE）、Shift_JISを自動判定し、全列を文字列として厳密比較。データ比較処理はPC内で完結</li>
-          <li><strong>日英UI切り替え対応・インストール不要：</strong> 日本語・英語UIの切り替えが可能。ランタイム内包のためZipを解凍するだけですぐに利用可能</li>
+          <li><strong>キー列の選択・複合キー突合：</strong> プレビューからIDや注文番号などの「🔑 キー」列を選ぶだけで、並び順の異なるCSV/TSVもキー単位で比較可能（複合キー・ヘッダー有無切り替えに対応）</li>
+          <li><strong>大容量ファイルの高速比較：</strong> 内部処理にDuckDBを使用した高速な差分抽出と仮想ページング読み込みにより、数百万行規模のファイルでもフリーズせずに閲覧・検索・行移動が可能</li>
+          <li><strong>絞り込み・検索・詳細比較：</strong> ステータス別の表示切り替え、キーワード検索、列が多いファイル向けの縦並び「行の詳細比較」に対応</li>
+          <li><strong>結果のエクスポート：</strong> 絞り込み条件を反映した3形式のCSV出力（新ファイル形式／旧ファイル形式／Old・New結合形式）とMarkdown差分サマリーレポート（<code>.md</code> / <code>.txt</code>）出力に対応</li>
+          <li><strong>文字コード自動判定・ローカル完結：</strong> UTF-8（BOMあり/なし）、UTF-16（LE/BE）、Shift_JISを自動判定し、全列を文字列として比較。比較データの外部送信なし</li>
+          <li><strong>日英UI切り替え・インストール不要：</strong> 日本語／英語UIに対応。Zipを解凍するだけで利用可能（レジストリ非変更）</li>
         </ul>
         <p>詳細な仕様やダウンロードは<a href="../">トップページ</a>をご確認ください。</p>
       </article>

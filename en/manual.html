@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <!-- Google tag (gtag.js) - Replace with your Measurement ID when deploying
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-SH7YP9G9S1"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
-      gtag('config', 'G-XXXXXXXXXX');
+      gtag('config', 'G-SH7YP9G9S1');
     </script>
-    -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://www.maksei-works.net/hugecsv_diff_web/en/manual.html" />
     <title>HugeCsvDiff User Guide</title>
     <link rel="icon" href="../favicon.ico" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
@@ -187,30 +187,29 @@
 
 <header>
     <h1>HugeCsvDiff User Guide</h1>
-    <p>A blazing-fast CSV diff tool with DuckDB &amp; primary-key matching for massive datasets.</p>
-    <div class="badge-highlight">
-        <i class="fa-solid fa-bolt"></i> Handles multi-million-row CSVs powered by DuckDB!
-    </div>
+    <p>Free Windows software for key-based comparison of multi-gigabyte CSV/TSV files</p>
 </header>
 
 <div class="container">
 
     <!-- Step 1 -->
     <div class="step-card">
-        <h2 class="step-title"><i class="fa-solid fa-key"></i> 1. Selecting CSV Files &amp; Primary Keys</h2>
+        <h2 class="step-title"><i class="fa-solid fa-key"></i> 1. Selecting Primary Key Columns</h2>
         <p>Launch HugeCsvDiff, then drag &amp; drop or click to select your <strong>Old file (before)</strong> and <strong>New file (after)</strong> (supports <code>.csv</code>, <code>.txt</code>, and <code>.tsv</code>).</p>
+        <p>To match corresponding records by key, specify identifying columns such as ID or order number as primary keys by checking the <strong>"🔑 Key"</strong> checkbox in the preview column headers.</p>
 
         <img src="img/input-keys.png" alt="File selection and primary key screen" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
 
         <ul>
-            <li><strong>30-Row Preview &amp; Auto Encoding Detection:</strong> Once selected, the first 30 rows are previewed along with file path, size, and automatically detected encoding (UTF-8, UTF-8 BOM, UTF-16 LE/BE, or Shift_JIS).</li>
-            <li><strong>Choosing Primary Keys:</strong> Check the <strong>"🔑 Key"</strong> checkbox in the column headers to specify one or more primary keys (composite keys supported) for matching records.</li>
-            <li><strong>Header Row Option:</strong> If your CSV does not have a header row, uncheck "Treat the first row as header (column names)" at the bottom left (columns will be named <code>column0</code>, <code>column1</code>, etc.).</li>
+            <li><strong>Header Row Option:</strong> If your file does not have a header row, uncheck "Treat the first row as header (column names)" at the bottom left (columns will be named <code>column0</code>, <code>column1</code>, etc.).</li>
+            <li><strong>Composite Keys Supported:</strong> If a single column does not uniquely identify rows, check multiple columns to match records using a composite key.</li>
+            <li><strong>Auto-Sync Across Matching Columns:</strong> When both files share the same column names, checking "🔑 Key" on one side automatically selects the matching column on the other side.</li>
+            <li><strong>Running Comparison:</strong> Once both files are loaded and at least one common primary key is selected, the "Run comparison" button at the bottom right becomes enabled.</li>
         </ul>
 
         <div class="pro-tip">
             <i class="fa-solid fa-lightbulb"></i>
-            <p><strong>Pro Tip:</strong> When both CSV files share the same column names, checking "🔑 Key" on one side automatically checks the matching column on the other side. Once both files are loaded and at least one matching primary key is selected, the "Run comparison" button activates.</p>
+            <p><strong>Tip:</strong> Choosing columns where each key appears only once (such as an ID, order number, or a combination of columns) ensures accurate Added, Deleted, and Modified detection.</p>
         </div>
     </div>
 
@@ -229,8 +228,8 @@
         </div>
 
         <ul>
-            <li><strong>Status Filters:</strong> Switch between "All", "Differences", "Modified", "Added", "Deleted", and "Unchanged" using the pill buttons with live row counts.</li>
-            <li><strong>Real-Time Search:</strong> Type into the "Filter..." search box to narrow down matching records immediately.</li>
+            <li><strong>Status Filters:</strong> Switch between "All", "Differences", "Modified", "Added", "Deleted", and "Unchanged" using the toolbar buttons with live row counts.</li>
+            <li><strong>Keyword Filter:</strong> Type into the "Filter..." box at the top left to narrow down records containing the entered text.</li>
             <li><strong>Column Visibility Control:</strong> Click "Columns ▼" in the top right to toggle individual columns on/off or use "Show changed columns only" (primary key columns remain pinned and cannot be hidden).</li>
         </ul>
 
@@ -264,26 +263,29 @@
     <!-- Step 4 -->
     <div class="step-card">
         <h2 class="step-title"><i class="fa-solid fa-file-export"></i> 4. Exporting Comparison Results</h2>
-        <p>Click the "📤 Export ▼" button in the top right toolbar to export your current filtered and searched view.</p>
+        <p>Click the "📤 Export ▼" button in the top right toolbar to export your currently filtered comparison results to a file.</p>
 
         <img src="img/export-menu.png" alt="Export menu and diff summary report" style="max-width:100%; border-radius:8px; border:1px solid #E5E7EB;" />
 
         <ul>
-            <li><strong>Extract in new file format (.csv):</strong> Exports the filtered records using the column structure of the New file.</li>
-            <li><strong>Extract in old file format (.csv):</strong> Exports the filtered records using the column structure of the Old file.</li>
-            <li><strong>Export as comparison result (Old/New combined .csv):</strong> Exports the full side-by-side comparison grid including the Status column.</li>
-            <li><strong>Export diff summary report (.md / .txt):</strong> Generates a structured Markdown summary containing run timestamp, file paths, overall row counts (Unchanged / Modified / Added / Deleted), and a per-column change count table—ready for audit trails or review reports.</li>
+            <li><strong>Extract in new file format (.csv):</strong> Exports in CSV format using the column structure of the New file.</li>
+            <li><strong>Extract in old file format (.csv):</strong> Exports in CSV format using the column structure of the Old file.</li>
+            <li><strong>Export as comparison result (Old/New combined .csv):</strong> Exports the full side-by-side comparison result including the Status column as CSV.</li>
+            <li><strong>Export diff summary report (.md / .txt):</strong> Outputs a Markdown report containing the timestamp, file paths, overall counts by status (Unchanged / Modified / Added / Deleted), and per-column change counts.</li>
         </ul>
+        <div class="pro-tip">
+            <i class="fa-solid fa-lightbulb"></i>
+            <p><strong>Note:</strong> Even when comparing TSV or text files, exported data files are saved in CSV format (comma-delimited).</p>
+        </div>
     </div>
 
     <!-- Step 5 -->
     <div class="step-card">
-        <h2 class="step-title"><i class="fa-solid fa-gear"></i> 5. Language Settings, Notifications &amp; About</h2>
-        <p>Use the top header bar to switch languages or open helpful resources.</p>
+        <h2 class="step-title"><i class="fa-solid fa-gear"></i> 5. Language Settings &amp; Notifications</h2>
+        <p>Use the top header bar to switch display languages or check announcements.</p>
         <ul>
-            <li><strong>Bilingual UI:</strong> Switch instantaneously between "English" and "日本語" from the Language dropdown in the header.</li>
+            <li><strong>Bilingual UI:</strong> Switch between "English" and "日本語" from the Language dropdown on the right side of the header.</li>
             <li><strong>Update Notifications:</strong> On startup, HugeCsvDiff checks for announcements and displays a red badge on the bell icon when unread notifications are available.</li>
-            <li><strong>About &amp; Feedback:</strong> Open "ⓘ About" to view version information and access the Terms of Service, User Guide, or Bug Report / Feedback form.</li>
         </ul>
     </div>
 
